@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Boba & Bites — Theme Tokens & Utility Classes (Thuần CSS, không file .js)
+   Tách riêng hệ thống màu sắc, nút bấm và trạng thái tương tác thuần CSS
+   ========================================================================== */
+
+:root {
+  --color-primary: #F8BE92;
+  --color-primary-hover: #F4BB8F;
+  --color-primary-soft: #FFEDE3;
+  --color-on-primary: #1A1A1A;
+  --color-on-primary-soft: #4A2807;
+
+  --color-surface: #FFFFFF;
+  --color-surface-container: #F9EFE9;
+  --color-surface-subtle: #FFFBFF;
+
+  --color-on-surface: #1A1A1A;
+  --color-on-surface-variant: #555555;
+
+  --color-outline: #EBE0DB;
+  --color-outline-strong: #CEC5BF;
+
+  --color-pastel-rose: #E6A9A9;
+  --color-pastel-cream: #EFE3D5;
+  --color-pastel-amber: #F8C47C;
+  --color-pastel-peach: #FDD5A9;
+
+  --color-scrim: #1A1A1A;
+  --color-badge-dark: #1A1A1A;
+}
+
+/* Backgrounds */
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-blur { background-color: rgba(255, 255, 255, 0.95); }
+.bg-surface-container { background-color: var(--color-surface-container); }
+.bg-surface-container-soft { background-color: rgba(249, 239, 233, 0.55); }
+.bg-primary { background-color: var(--color-primary); }
+.bg-primary-search { background-color: rgba(248, 190, 146, 0.92); }
+.bg-primary-soft { background-color: var(--color-primary-soft); }
+.bg-pastel-rose { background-color: var(--color-pastel-rose); }
+.bg-pastel-cream { background-color: var(--color-pastel-cream); }
+.bg-pastel-cream-soft { background-color: rgba(239, 227, 213, 0.78); }
+.bg-pastel-amber { background-color: var(--color-pastel-amber); }
+.bg-pastel-peach { background-color: var(--color-pastel-peach); }
+.bg-scrim { background-color: var(--color-scrim); }
+.bg-badge-dark { background-color: var(--color-badge-dark); }
+
+/* Text colors */
+.text-primary-accent { color: var(--color-primary); }
+.text-on-primary { color: var(--color-on-primary); }
+.text-on-primary-soft { color: var(--color-on-primary-soft); }
+.text-on-surface { color: var(--color-on-surface); }
+.text-on-surface-variant { color: var(--color-on-surface-variant); }
+
+/* Borders & Radius */
+.border-outline { border-color: var(--color-outline); }
+.border-outline-soft { border-color: rgba(235, 224, 219, 0.75); }
+.border-outline-strong { border-color: var(--color-outline-strong); }
+.border-primary { border-color: var(--color-primary); }
+.rounded-card { border-radius: 1.25rem; }
+
+/* Buttons & Links */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-soft {
+  background-color: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+  border: 1px solid rgba(248, 190, 146, 0.65);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-soft:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-outline-strong);
+  color: var(--color-on-surface);
+  transition: background-color 0.2s ease;
+}
+.btn-outline:hover {
+  background-color: var(--color-surface-container);
+}
+
+.btn-card-light {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-card-light:hover {
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+}
+
+.hover-surface-container:hover {
+  background-color: var(--color-surface-container);
+}
+
+.hover-text-dark:hover {
+  color: var(--color-on-surface);
+}
+
+.hover-text-brown:hover {
+  color: var(--color-on-primary-soft);
+}
+
+/* Category Pills (menu.html) */
+.filter-pill {
+  border: 1px solid var(--color-outline);
+  color: var(--color-on-surface-variant);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.filter-pill:hover {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+
+/* Pure-CSS Menu Category Filter (menu.html, 0 JS) */
+#section-combo {
+  display: none;
+}
+
+#filter-all:checked ~ section label[for="filter-all"],
+#filter-milk-tea:checked ~ section label[for="filter-milk-tea"],
+#filter-fruit-tea:checked ~ section label[for="filter-fruit-tea"],
+#filter-snack:checked ~ section label[for="filter-snack"],
+#filter-combo:checked ~ section label[for="filter-combo"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+#filter-all:checked ~ section label[for="filter-all"]:hover,
+#filter-milk-tea:checked ~ section label[for="filter-milk-tea"]:hover,
+#filter-fruit-tea:checked ~ section label[for="filter-fruit-tea"]:hover,
+#filter-snack:checked ~ section label[for="filter-snack"]:hover,
+#filter-combo:checked ~ section label[for="filter-combo"]:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+#filter-all:focus-visible ~ section label[for="filter-all"],
+#filter-milk-tea:focus-visible ~ section label[for="filter-milk-tea"],
+#filter-fruit-tea:focus-visible ~ section label[for="filter-fruit-tea"],
+#filter-snack:focus-visible ~ section label[for="filter-snack"],
+#filter-combo:focus-visible ~ section label[for="filter-combo"] {
+  outline: 2px solid var(--color-on-primary-soft);
+  outline-offset: 2px;
+}
+
+#filter-milk-tea:checked ~ #section-drinks .menu-item:not(.cat-milk-tea),
+#filter-milk-tea:checked ~ #section-snacks,
+#filter-fruit-tea:checked ~ #section-drinks .menu-item:not(.cat-fruit-tea),
+#filter-fruit-tea:checked ~ #section-snacks,
+#filter-snack:checked ~ #section-drinks,
+#filter-combo:checked ~ #section-drinks,
+#filter-combo:checked ~ #section-snacks {
+  display: none;
+}
+
+#filter-combo:checked ~ #section-combo {
+  display: block;
+}
+
+/* Pure-CSS Option Pills (Size / Đường / Đá trên detail.html) */
+.option-pill {
+  display: inline-block;
+  border: 1px solid var(--color-outline);
+  color: var(--color-on-surface);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.peer:checked + .option-pill {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Pure-CSS Product Detail Switcher (detail.html, :target + :has()) */
+.product-detail-view {
+  display: none;
+}
+
+.product-detail-view#tra-sua-duong-den {
+  display: block;
+}
+
+#product-detail-container:has(.product-detail-view:target) .product-detail-view:not(:target) {
+  display: none;
+}
+
+#product-detail-container .product-detail-view:target {
+  display: block;
+}
+
+/* Chống trùng món trong mục Món Gợi Ý Kèm (detail.html, :has() + :target) */
+.suggest-fallback {
+  display: none;
+}
+
+main:has(#banh-trang-tron:target) .suggest-banh-trang-tron,
+main:has(#ga-lac-pho-mai:target) .suggest-ga-lac-pho-mai,
+main:has(#tra-sua-dau-tay:target) .suggest-tra-sua-dau-tay,
+main:has(#khoai-tay-lac:target) .suggest-khoai-tay-lac {
+  display: none;
+}
+
+main:has(#banh-trang-tron:target) .suggest-fallback,
+main:has(#ga-lac-pho-mai:target) .suggest-fallback,
+main:has(#tra-sua-dau-tay:target) .suggest-fallback,
+main:has(#khoai-tay-lac:target) .suggest-fallback {
+  display: flex;
+}
+
+/* Form Inputs & Accent (ưu tiên cao hơn plugin @tailwindcss/forms của Play CDN) */
+body input.input-boba,
+body textarea.input-boba,
+body select.input-boba,
+body .input-boba {
+  border: 1px solid var(--color-outline);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+body input.input-boba:focus,
+body textarea.input-boba:focus,
+body select.input-boba:focus,
+body .input-boba:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  --tw-ring-color: rgba(248, 190, 146, 0.35);
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: 0 0 0 3px rgba(248, 190, 146, 0.35);
+}
+
+body input[type="search"].search-input {
+  background-color: rgba(248, 190, 146, 0.92);
+  color: var(--color-on-primary);
+  border: 0;
+}
+body input[type="search"].search-input::placeholder {
+  color: rgba(26, 26, 26, 0.72);
+}
+body input[type="search"].search-input:focus {
+  outline: none;
+  border-color: transparent;
+  --tw-ring-color: rgba(74, 40, 7, 0.25);
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: 0 0 0 2px rgba(74, 40, 7, 0.25);
+}
+
+body input[type="checkbox"].check-boba,
+body input[type="radio"].check-boba,
+body .check-boba {
+  accent-color: #C97B42;
+  color: #C97B42;
+  border-color: var(--color-outline-strong);
+}
+body input[type="checkbox"].check-boba:checked,
+body input[type="radio"].check-boba:checked,
+body input[type="checkbox"].check-boba:checked:hover,
+body input[type="radio"].check-boba:checked:hover,
+body input[type="checkbox"].check-boba:checked:focus,
+body input[type="radio"].check-boba:checked:focus {
+  background-color: #C97B42;
+  border-color: #C97B42;
+  color: #C97B42;
+}
+body input[type="checkbox"].check-boba:focus,
+body input[type="radio"].check-boba:focus {
+  outline: none;
+  border-color: #C97B42;
+  --tw-ring-color: rgba(201, 123, 66, 0.35);
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: 0 0 0 3px rgba(201, 123, 66, 0.25);
+}

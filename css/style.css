@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Boba & Bites — Layout & Responsive Stylesheet (Thuần CSS, không JS)
+   Áp dụng hệ thống đơn vị rem / % và 3 ngưỡng Responsive theo Bài 4
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8.5rem;
+  font-size: 16px;
+}
+
+/* Ưu tiên font hệ thống Boba & Bites trước Tailwind Play CDN */
+body,
+body .font-sans {
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+}
+
+body {
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3,
+body .font-serif {
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+/* Sao đánh giá tô kín trên detail.html */
+.star-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Container chuẩn Grid 12 cột (tối đa 1440px, dùng rem & %) */
+.site-container {
+  width: 100%;
+  max-width: 90rem; /* 1440px */
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Header logo cân đối (đã phóng to so với bản Stitch gốc) */
+.brand-logo {
+  height: 2.75rem; /* 44px trên mobile */
+  width: auto;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.03);
+}
+
+/* Link điều hướng đang active */
+.nav-link {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  padding-bottom: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.125rem;
+  height: 0.125rem;
+  background-color: var(--color-primary);
+  border-radius: 9999px;
+}
+
+/* Card sản phẩm mượt mà bằng thuần CSS */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 14px 30px -12px rgba(74, 40, 7, 0.14);
+}
+
+.product-card img {
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Fallback khi chưa chép thư mục ảnh từ Stitch */
+.img-placeholder {
+  background: linear-gradient(135deg, #F9EFE9 0%, #FFEDE3 100%);
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   3 Ngưỡng Responsive chuẩn theo Bài 4: Responsive
+   1. Mobile: Width < 768px
+   2. Tablet: Width >= 768px and Width <= 1024px
+   3. PC:     Width > 1024px
+   ========================================================================== */
+
+/* 1. Mobile (< 768px) */
+@media screen and (max-width: 767px) {
+  /* Pure-CSS Mobile Menu (chỉ áp dụng ở Mobile để không đè md:hidden ở Tablet/PC) */
+  #mobile-menu-toggle:checked ~ #mobile-menu-drawer {
+    display: block;
+  }
+
+  .site-container {
+    padding-inline: 1rem;
+  }
+
+  .hero-title {
+    font-size: 2.125rem;
+    line-height: 1.2;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+}
+
+/* 2. Tablet (768px – 1024px) */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
+
+  .brand-logo {
+    height: 3rem; /* 48px */
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+    line-height: 1.15;
+  }
+
+  .section-title {
+    font-size: 2.125rem;
+    line-height: 1.2;
+  }
+}
+
+/* 3. PC (> 1024px) */
+@media screen and (min-width: 1025px) {
+  .site-container {
+    padding-inline: 3.5rem;
+  }
+
+  .brand-logo {
+    height: 3.25rem; /* 52px */
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    line-height: 1.12;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    line-height: 1.18;
+  }
+}

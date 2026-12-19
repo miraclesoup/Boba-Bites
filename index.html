@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boba & Bites — Trà Sữa Trân Châu & Ăn Vặt Chuẩn Vị</title>
+  <meta name="description" content="Trà sữa trân châu ủ tươi mỗi ngày và đồ ăn vặt đường phố chuẩn vị tại TP.HCM." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tailwind.css" />
+
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-on-surface">
+  <header class="sticky top-0 z-50 bg-surface-blur backdrop-blur border-b border-outline">
+    <div class="border-b border-outline-soft bg-surface">
+      <div class="site-container py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <form action="menu.html" method="get" class="relative flex-1 md:w-72">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-primary text-[19px]">search</span>
+            <input
+              type="search"
+              name="q"
+              placeholder="Tìm món trà sữa, ăn vặt..."
+              aria-label="Tìm món trà sữa, ăn vặt"
+              class="search-input w-full rounded-full border-0 py-2 pl-10 pr-4 text-sm"
+            />
+          </form>
+
+          <a href="login.html" aria-label="Tài khoản" class="p-2 rounded-full text-on-surface hover-surface-container transition">
+            <span class="material-symbols-outlined text-[22px] block">person</span>
+          </a>
+
+          <a href="cart.html" aria-label="Giỏ hàng" class="relative p-2 rounded-full text-on-surface hover-surface-container transition">
+            <span class="material-symbols-outlined text-[22px] block">shopping_cart</span>
+            <span class="absolute -top-0.5 -right-0.5 min-w-[1.25rem] h-5 px-1 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center shadow-sm">3</span>
+          </a>
+        </div>
+
+        <p class="hidden md:block text-xs text-on-surface-variant">
+          Giao hàng nhanh trong 30 phút nội thành TP.HCM
+        </p>
+      </div>
+    </div>
+
+    <div class="site-container py-3 relative">
+      <input type="checkbox" id="mobile-menu-toggle" class="hidden" aria-hidden="true" />
+
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="shrink-0" aria-label="Trang chủ Boba &amp; Bites">
+          <img src="images/logo.svg" alt="Boba &amp; Bites Logo" class="brand-logo" />
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-7 lg:gap-9">
+          <a href="index.html" class="nav-link active">Trang chủ</a>
+          <a href="menu.html" class="nav-link">Thực đơn</a>
+          <a href="index.html#gioi-thieu" class="nav-link">Giới thiệu</a>
+          <a href="index.html#lien-he" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5">
+          <a href="login.html" class="btn-primary px-5 py-2 rounded-full text-sm font-semibold">
+            Đăng nhập
+          </a>
+          <a href="register.html" class="btn-soft px-5 py-2 rounded-full text-sm font-semibold">
+            Đăng ký
+          </a>
+        </div>
+
+        <label for="mobile-menu-toggle" class="md:hidden p-2 rounded-xl border border-outline text-on-surface cursor-pointer hover-surface-container" aria-label="Mở menu di động">
+          <span class="material-symbols-outlined block text-[24px]">menu</span>
+        </label>
+      </div>
+
+      <div id="mobile-menu-drawer" class="hidden md:hidden mt-3 pt-3 border-t border-outline space-y-2 pb-2">
+        <a href="index.html" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container bg-surface-container font-semibold">Trang chủ</a>
+        <a href="menu.html" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container ">Thực đơn</a>
+        <a href="index.html#gioi-thieu" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container">Giới thiệu</a>
+        <a href="index.html#lien-he" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container">Liên hệ</a>
+        <div class="pt-2 flex items-center gap-2.5">
+          <a href="login.html" class="btn-primary flex-1 text-center py-2.5 rounded-full text-sm font-semibold">Đăng nhập</a>
+          <a href="register.html" class="btn-soft flex-1 text-center py-2.5 rounded-full text-sm font-semibold">Đăng ký</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section id="trang-chu" class="bg-surface-container-soft">
+      <div class="site-container py-12 lg:py-20">
+        <div class="grid grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="col-span-12 lg:col-span-6 space-y-6 text-center lg:text-left">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-primary-soft text-on-primary-soft text-xs font-semibold tracking-wide">
+              Ủ trà mới mỗi giờ · Giao nhanh 30 phút
+            </span>
+            <h1 class="hero-title font-serif font-bold text-on-surface">
+              Trà Sữa Trân Châu &amp; Ăn Vặt Chuẩn Vị
+            </h1>
+            <p class="text-base text-on-surface-variant leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Thưởng thức hương vị trà ủ tươi quyện cùng trân châu đường đen dẻo thơm và các món ăn vặt đường phố giòn rụm dành cho mọi cuộc hẹn.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a href="menu.html" class="btn-primary px-7 py-3.5 rounded-full text-sm font-semibold shadow-sm">
+                Đặt Ngay
+              </a>
+              <a href="#thuc-don" class="btn-outline px-7 py-3.5 rounded-full text-sm font-semibold">
+                Khám Phá Món Hot
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden shadow-lg aspect-[4/3] bg-pastel-cream">
+              <img src="images/home/image_1.webp" alt="Trà sữa trân châu và đồ ăn vặt Boba &amp; Bites" class="w-full h-full img-placeholder" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gioi-thieu" class="relative overflow-hidden bg-scrim text-white">
+      <img src="images/home/image_2.webp" alt="Không gian pha chế Boba &amp; Bites" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+      <div class="relative site-container py-16 lg:py-24">
+        <div class="grid grid-cols-12">
+          <div class="col-span-12 lg:col-span-7 space-y-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-primary-accent">Câu chuyện thương hiệu</p>
+            <h2 class="section-title font-serif font-bold text-white">Về Boba &amp; Bites</h2>
+            <p class="text-sm md:text-base text-white/85 leading-relaxed">
+              Từ những lá trà tuyển chọn tại cao nguyên Lâm Đồng kết hợp công thức nấu trân châu đường đen thủ công, Boba &amp; Bites mang đến trải nghiệm trọn vẹn giữa thức uống thanh mát và đồ ăn vặt đậm đà chuẩn gu giới trẻ Sài Gòn.
+            </p>
+            <div class="pt-2">
+              <a href="#lien-he" class="btn-primary inline-block px-6 py-3 rounded-full text-sm font-semibold">
+                Tìm hiểu thêm
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="thuc-don" class="py-14 lg:py-20">
+      <div class="site-container">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="section-title font-serif font-bold text-on-surface">Trà Sữa &amp; Thức Uống Nổi Bật</h2>
+          <p class="mt-3 text-sm md:text-base text-on-surface-variant">
+            Ủ trà mới mỗi giờ cùng topping trân châu đường đen và kem phô mai mịn béo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-5 md:gap-6">
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-pastel-rose flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="images/home/image_3.webp" alt="Trà Sữa Dâu Tây Kem Phô Mai" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between text-center">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface leading-snug">Trà Sữa Dâu Tây Kem Phô Mai</h3>
+              <p class="mt-2 text-xs text-on-surface leading-relaxed opacity-85">Dâu tây Đà Lạt tươi xay mịn hòa quyện lớp kem phô mai béo nhẹ.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">52.000đ</span>
+              <a href="detail.html#tra-sua-dau-tay" class="btn-card-light px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-pastel-cream flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-badge-dark text-white text-xs font-semibold">Best-seller</span>
+            <img src="images/home/image_4.webp" alt="Trà Sữa Trân Châu Đường Đen" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between text-center">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface leading-snug">Trà Sữa Trân Châu Đường Đen</h3>
+              <p class="mt-2 text-xs text-on-surface leading-relaxed opacity-85">Trân châu nấu đường đen sóng sánh cùng sữa tươi thanh trùng thơm ngậy.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">49.000đ</span>
+              <a href="detail.html#tra-sua-duong-den" class="btn-card-light px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-pastel-amber flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="images/home/image_5.webp" alt="Trà Ô Long Xoài Kem Cheese" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between text-center">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface leading-snug">Trà Ô Long Xoài Kem Cheese</h3>
+              <p class="mt-2 text-xs text-on-surface leading-relaxed opacity-85">Trà ô long thanh mát kết hợp xoài chín ngọt và lớp kem cheese mặn nhẹ.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">55.000đ</span>
+              <a href="detail.html#tra-o-long-xoai" class="btn-card-light px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-pastel-peach flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="images/home/image_6.webp" alt="Trà Sữa Khoai Môn Cốt Dừa" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between text-center">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface leading-snug">Trà Sữa Khoai Môn Cốt Dừa</h3>
+              <p class="mt-2 text-xs text-on-surface leading-relaxed opacity-85">Khoai môn nghiền bùi béo hòa cùng nước cốt dừa và hạt trân châu trắng.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">50.000đ</span>
+              <a href="detail.html#tra-sua-khoai-mon" class="btn-card-light px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="menu.html" class="btn-outline inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold">
+            Xem toàn bộ thực đơn
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 lg:py-20 bg-surface-container-soft">
+      <div class="site-container">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="section-title font-serif font-bold text-on-surface">Đồ Ăn Vặt Đường Phố</h2>
+          <p class="mt-3 text-sm md:text-base text-on-surface-variant">
+            Chiên giòn nóng hổi và trộn sốt đậm đà ngay khi đặt, ăn kèm trà sữa cực cuốn.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-5 md:gap-6">
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-badge-dark text-white text-xs font-semibold">Best-seller</span>
+            <img src="images/home/image_7.webp" alt="Bánh tráng trộn" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface">Bánh tráng trộn</h3>
+              <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Bánh tráng dẻo Tây Ninh trộn bò khô, trứng cút và sốt tắc đậm đà.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">35.000đ</span>
+              <a href="detail.html#banh-trang-tron" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-badge-dark text-white text-xs font-semibold">Best-seller</span>
+            <img src="images/home/image_8.webp" alt="Gà lắc phô mai" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface">Gà lắc phô mai</h3>
+              <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Ức gà chiên giòn rụm phủ đều lớp bột phô mai mặn ngọt thơm lừng.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">45.000đ</span>
+              <a href="detail.html#ga-lac-pho-mai" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="images/home/image_9.webp" alt="Khoai tây lắc" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface">Khoai tây lắc</h3>
+              <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Khoai tây chiên vàng giòn lắc gia vị phô mai và xí muội ăn kèm tương ớt.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">32.000đ</span>
+              <a href="detail.html#khoai-tay-lac" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="images/home/image_10.webp" alt="Mẹt ăn vặt" loading="lazy" class="w-full h-full img-placeholder" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-sans text-base font-bold text-on-surface">Mẹt ăn vặt</h3>
+              <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Combo đầy đặn cá viên, nem chua rán, phô mai que và khoai tây chiên cho nhóm bạn.</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <span class="text-base font-bold text-on-surface">89.000đ</span>
+              <a href="detail.html#met-an-vat" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lien-he" class="py-14 lg:py-20">
+      <div class="site-container">
+        <div class="grid grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="col-span-12 lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-md bg-surface-container">
+              <img src="images/home/image_11.webp" alt="Cửa hàng Boba &amp; Bites tại TP.HCM" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-6 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-on-primary-soft">Hệ thống cửa hàng</p>
+              <h2 class="section-title font-serif font-bold text-on-surface mt-1">Ghé Thăm Boba &amp; Bites</h2>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-surface-container border border-outline">
+                <h3 class="font-sans text-base font-bold text-on-surface">Chi nhánh Quận 1</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">128 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</p>
+                <p class="mt-2 text-xs font-medium text-on-primary-soft">Thứ 2 – Chủ nhật: 09:00 – 22:30</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-surface-container border border-outline">
+                <h3 class="font-sans text-base font-bold text-on-surface">Chi nhánh Quận 3</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">45 Võ Văn Tần, Phường 6, Quận 3, TP. Hồ Chí Minh</p>
+                <p class="mt-2 text-xs font-medium text-on-primary-soft">Thứ 2 – Thứ 6: 09:30 – 22:00 · Cuối tuần: 09:00 – 23:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container border-t border-outline mt-auto">
+    <div class="site-container py-12">
+      <div class="grid grid-cols-12 gap-8 pb-10 border-b border-outline">
+        <div class="col-span-12 md:col-span-6 lg:col-span-5 space-y-3">
+          <a href="index.html" class="inline-block">
+            <img src="images/logo.svg" alt="Boba &amp; Bites" loading="lazy" class="h-11 w-auto" />
+          </a>
+          <p class="text-sm text-on-surface-variant leading-relaxed max-w-sm">
+            Trà sữa trân châu ủ tươi mỗi ngày và đồ ăn vặt đường phố chuẩn vị dành cho mọi cuộc hẹn.
+          </p>
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-3 space-y-3">
+          <h3 class="font-sans text-base font-bold text-on-surface">Khám Phá</h3>
+          <ul class="space-y-2 text-sm text-on-surface-variant">
+            <li><a href="index.html" class="hover-text-dark transition">Trang chủ</a></li>
+            <li><a href="menu.html" class="hover-text-dark transition">Thực đơn trà sữa &amp; ăn vặt</a></li>
+            <li><a href="index.html#gioi-thieu" class="hover-text-dark transition">Câu chuyện thương hiệu</a></li>
+            <li><a href="index.html#lien-he" class="hover-text-dark transition">Hệ thống cửa hàng</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-12 md:col-span-12 lg:col-span-4 space-y-3">
+          <h3 class="font-sans text-base font-bold text-on-surface">Liên Hệ</h3>
+          <ul class="space-y-2 text-sm text-on-surface-variant">
+            <li>Hotline đặt hàng: <strong class="text-on-surface font-medium">1900 6868</strong></li>
+            <li>Email: <a href="mailto:xinchao@bobabites.vn" class="hover-text-dark transition">xinchao@bobabites.vn</a></li>
+            <li>Giờ phục vụ: 09:00 – 22:30 hằng ngày</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-on-surface-variant">
+        <p>&copy; 2026 Boba &amp; Bites. Bảo lưu mọi quyền.</p>
+        <p>TP. Hồ Chí Minh, Việt Nam</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

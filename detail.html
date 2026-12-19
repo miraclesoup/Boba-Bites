@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi Tiết Món — Boba &amp; Bites</title>
+  <meta name="description" content="Tùy chọn kích cỡ, mức đường, đá, khẩu phần và topping cho các món trà sữa, ăn vặt và combo sinh viên tại Boba &amp; Bites." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-on-surface">
+  <header class="sticky top-0 z-50 bg-surface-blur backdrop-blur border-b border-outline">
+    <div class="border-b border-outline-soft bg-surface">
+      <div class="site-container py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <form action="menu.html" method="get" class="relative flex-1 md:w-72">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-primary text-[19px]">search</span>
+            <input
+              type="search"
+              name="q"
+              placeholder="Tìm món trà sữa, ăn vặt..."
+              aria-label="Tìm món trà sữa, ăn vặt"
+              class="search-input w-full rounded-full border-0 py-2 pl-10 pr-4 text-sm"
+            />
+          </form>
+
+          <a href="login.html" aria-label="Tài khoản" class="p-2 rounded-full text-on-surface hover-surface-container transition">
+            <span class="material-symbols-outlined text-[22px] block">person</span>
+          </a>
+
+          <a href="cart.html" aria-label="Giỏ hàng" class="relative p-2 rounded-full text-on-surface hover-surface-container transition">
+            <span class="material-symbols-outlined text-[22px] block">shopping_cart</span>
+            <span class="absolute -top-0.5 -right-0.5 min-w-[1.25rem] h-5 px-1 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center shadow-sm">3</span>
+          </a>
+        </div>
+
+        <p class="hidden md:block text-xs text-on-surface-variant">
+          Giao hàng nhanh trong 30 phút nội thành TP.HCM
+        </p>
+      </div>
+    </div>
+
+    <div class="site-container py-3 relative">
+      <input type="checkbox" id="mobile-menu-toggle" class="hidden" aria-hidden="true" />
+
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="shrink-0" aria-label="Trang chủ Boba &amp; Bites">
+          <img src="images/logo.svg" alt="Boba &amp; Bites Logo" class="brand-logo" />
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-7 lg:gap-9">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="menu.html" class="nav-link active">Thực đơn</a>
+          <a href="index.html#gioi-thieu" class="nav-link">Giới thiệu</a>
+          <a href="index.html#lien-he" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5">
+          <a href="login.html" class="btn-primary px-5 py-2 rounded-full text-sm font-semibold">
+            Đăng nhập
+          </a>
+          <a href="register.html" class="btn-soft px-5 py-2 rounded-full text-sm font-semibold">
+            Đăng ký
+          </a>
+        </div>
+
+        <label for="mobile-menu-toggle" class="md:hidden p-2 rounded-xl border border-outline text-on-surface cursor-pointer hover-surface-container" aria-label="Mở menu di động">
+          <span class="material-symbols-outlined block text-[24px]">menu</span>
+        </label>
+      </div>
+
+      <div id="mobile-menu-drawer" class="hidden md:hidden mt-3 pt-3 border-t border-outline space-y-2 pb-2">
+        <a href="index.html" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container">Trang chủ</a>
+        <a href="menu.html" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container bg-surface-container font-semibold">Thực đơn</a>
+        <a href="index.html#gioi-thieu" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container">Giới thiệu</a>
+        <a href="index.html#lien-he" class="block px-3 py-2 rounded-xl text-sm font-medium hover-surface-container">Liên hệ</a>
+        <div class="pt-2 flex items-center gap-2.5">
+          <a href="login.html" class="btn-primary flex-1 text-center py-2.5 rounded-full text-sm font-semibold">Đăng nhập</a>
+          <a href="register.html" class="btn-soft flex-1 text-center py-2.5 rounded-full text-sm font-semibold">Đăng ký</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="py-8 lg:py-12">
+      <div id="product-detail-container" class="site-container">
+        <article id="tra-sua-dau-tay" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Sữa Dâu Tây Kem Phô Mai</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-rose aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_1.webp" alt="Trà Sữa Dâu Tây Kem Phô Mai" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Sữa Dâu Tây Kem Phô Mai</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(214 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">52.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Dâu tây Đà Lạt tươi xay mịn hòa quyện cùng sữa tươi thanh trùng và lớp kem phô mai béo nhẹ thơm dịu.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-sua-dau-tay" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-sua-dau-tay" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-sua-dau-tay" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="tra-sua-duong-den" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Sữa Trân Châu Đường Đen</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-cream aspect-square shadow-sm">
+              <img src="images/detail/image_1.webp" alt="Trà Sữa Trân Châu Đường Đen" class="w-full h-full img-placeholder" />
+            </div>
+            <div class="grid grid-cols-3 gap-3 md:gap-4">
+                <div class="rounded-2xl overflow-hidden border-2 border-primary aspect-[4/3] bg-pastel-cream">
+                  <img src="images/detail/image_2.webp" alt="Cận cảnh trân châu đường đen" class="w-full h-full img-placeholder" />
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-outline aspect-[4/3] bg-pastel-cream">
+                  <img src="images/detail/image_3.webp" alt="Sữa tươi rót vào trà sữa" class="w-full h-full img-placeholder" />
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-outline aspect-[4/3] bg-pastel-cream">
+                  <img src="images/detail/image_4.webp" alt="Lớp kem đường đen nướng" class="w-full h-full img-placeholder" />
+                </div>
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Sữa Trân Châu Đường Đen</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(328 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">49.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Trân châu nấu chậm cùng mật đường đen Okinawa cho độ dẻo thơm đặc trưng, hòa quyện với sữa tươi thanh trùng mát lạnh và hồng trà ủ mới mỗi giờ.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-sua-duong-den" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-sua-duong-den" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-sua-duong-den" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="tra-o-long-xoai" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Ô Long Xoài Kem Cheese</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-amber aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_3.webp" alt="Trà Ô Long Xoài Kem Cheese" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Ô Long Xoài Kem Cheese</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(196 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">55.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Trà ô long thanh mát kết hợp xoài chín ngọt lịm và lớp kem cheese mặn nhẹ béo mịn trên bề mặt.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-o-long-xoai" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-o-long-xoai" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-o-long-xoai" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="tra-sua-khoai-mon" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Sữa Khoai Môn Cốt Dừa</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-peach aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_4.webp" alt="Trà Sữa Khoai Môn Cốt Dừa" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Sữa Khoai Môn Cốt Dừa</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(172 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">50.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Khoai môn nghiền bùi béo hòa cùng nước cốt dừa thơm ngậy và hạt trân châu trắng giòn dai.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-sua-khoai-mon" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-sua-khoai-mon" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-sua-khoai-mon" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="matcha-latte" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Matcha Latte Trân Châu</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-rose aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_5.webp" alt="Matcha Latte Trân Châu" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Matcha Latte Trân Châu</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(205 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">54.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Bột matcha Uji nguyên chất đánh mịn kết hợp sữa tươi thanh trùng và trân châu đen nấu đường nâu.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="matcha-latte" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-matcha-latte" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-matcha-latte" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="tra-sua-o-long-nuong" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Sữa Ô Long Nướng</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-cream aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_6.webp" alt="Trà Sữa Ô Long Nướng" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Sữa Ô Long Nướng</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(164 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">48.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Hương trà ô long rang đậm vị, hậu ngọt dịu, kết hợp sữa béo thanh không ngấy cho người mê vị trà rõ nét.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-sua-o-long-nuong" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-sua-o-long-nuong" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-sua-o-long-nuong" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="tra-dao-cam-sa" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Đào Cam Sả</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-amber aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_7.webp" alt="Trà Đào Cam Sả" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Đào Cam Sả</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(241 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">45.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Trà đen ủ lạnh thanh mát cùng đào miếng giòn ngọt, lát cam vàng tươi và hương sả tự nhiên giải nhiệt.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-dao-cam-sa" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-dao-cam-sa" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-dao-cam-sa" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="tra-vai-hoa-hong" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Trà Vải Hoa Hồng</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-peach aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_8.webp" alt="Trà Vải Hoa Hồng" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Trà Vải Hoa Hồng</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(158 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">47.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Vải thiều mọng nước kết hợp nước trà thanh dịu và hương hoa hồng thoang thoảng sảng khoái.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="tra-vai-hoa-hong" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="0" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">0%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đá</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="ice" value="less" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít đá</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-tra-vai-hoa-hong" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-tra-vai-hoa-hong" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="banh-trang-tron" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Bánh tráng trộn</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_9.webp" alt="Bánh tráng trộn" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Bánh tráng trộn</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(289 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">35.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Bánh tráng dẻo Tây Ninh trộn bò khô, xoài bào sợi, trứng cút, rau răm và sốt tắc sa tế đậm đà.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="banh-trang-tron" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-banh-trang-tron" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-banh-trang-tron" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="ga-lac-pho-mai" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Gà lắc phô mai</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_10.webp" alt="Gà lắc phô mai" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Gà lắc phô mai</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(264 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">45.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Ức gà cắt miếng chiên vàng giòn rụm bên ngoài, mềm ngọt bên trong, phủ đều lớp bột phô mai mặn ngọt thơm lừng.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="ga-lac-pho-mai" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-ga-lac-pho-mai" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-ga-lac-pho-mai" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="khoai-tay-lac" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Khoai tây lắc</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_11.webp" alt="Khoai tây lắc" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Khoai tây lắc</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(176 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">32.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Khoai tây chiên vàng giòn lắc gia vị phô mai và xí muội chua ngọt ăn kèm tương ớt.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="khoai-tay-lac" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-khoai-tay-lac" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-khoai-tay-lac" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="met-an-vat" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Mẹt ăn vặt</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_12.webp" alt="Mẹt ăn vặt" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Mẹt ăn vặt</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(312 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">89.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Combo đầy đặn gồm cá viên, nem chua rán, phô mai que, xúc xích và khoai tây chiên nóng giòn cho nhóm bạn.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="met-an-vat" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-met-an-vat" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-met-an-vat" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="nem-chua-ran" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Nem chua rán</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_13.webp" alt="Nem chua rán" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Nem chua rán</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(153 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">42.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Nem chua tẩm bột xù chiên vàng giòn bên ngoài, mềm thơm đậm đà bên trong, ăn kèm tương ớt.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="nem-chua-ran" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-nem-chua-ran" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-nem-chua-ran" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="ca-vien-chien" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Cá viên chiên mắm tỏi</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_14.webp" alt="Cá viên chiên mắm tỏi" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Cá viên chiên mắm tỏi</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(184 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">38.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Cá viên dai giòn đảo đều sốt nước mắm tỏi ớt thơm lừng, ăn kèm đồ chua giòn mát.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="ca-vien-chien" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-ca-vien-chien" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-ca-vien-chien" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="pho-mai-que" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Phô mai que kéo sợi</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_15.webp" alt="Phô mai que kéo sợi" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Phô mai que kéo sợi</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(169 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">40.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Lớp vỏ chiên vàng giòn rụm bọc nhân mozzarella béo ngậy kéo sợi dài khi còn nóng.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="pho-mai-que" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-pho-mai-que" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-pho-mai-que" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="banh-trang-cuon-bo" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Bánh tráng cuộn bơ</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-surface-container aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_16.webp" alt="Bánh tráng cuộn bơ" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Bánh tráng cuộn bơ</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.8/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.8/5</span>
+                  <span class="text-on-surface-variant">(147 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">36.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Bánh tráng cuộn chặt trứng cút, hành phi, ruốc khô chấm kèm sốt bơ trứng béo thơm.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="banh-trang-cuon-bo" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Khẩu phần</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Vua" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần vừa (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="portion" value="Lon" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Phần lớn (+10.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức cay</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="khong-cay" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Không cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="it-cay" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Ít cay</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-vua" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay vừa</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="spice" value="cay-nhieu" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Cay nhiều</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Sốt chấm kèm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="tuong-ot" checked class="check-boba rounded-full border-outline-strong" />
+                      Tương ớt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">Miễn phí</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-pho-mai" class="check-boba rounded-full border-outline-strong" />
+                      Sốt phô mai
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="sauce" value="sot-tac" class="check-boba rounded-full border-outline-strong" />
+                      Sốt tắc đặc biệt
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-banh-trang-cuon-bo" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-banh-trang-cuon-bo" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="combo-hoc-bai" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Combo Học Bài</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-cream aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_2.webp" alt="Combo Học Bài" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Combo Học Bài</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(226 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">79.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Gồm 1 Trà Sữa Trân Châu Đường Đen (49.000đ) và 1 Bánh tráng trộn (35.000đ), tiết kiệm ngay 5.000đ so với mua lẻ.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="combo-hoc-bai" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size ly kèm</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-combo-hoc-bai" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-combo-hoc-bai" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="combo-giai-nhiet" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Combo Giải Nhiệt</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-amber aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_7.webp" alt="Combo Giải Nhiệt" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Combo Giải Nhiệt</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(182 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">85.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Gồm 1 Trà Đào Cam Sả (45.000đ) và 1 Gà lắc phô mai (45.000đ), tiết kiệm ngay 5.000đ so với mua lẻ.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="combo-giai-nhiet" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size ly kèm</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-combo-giai-nhiet" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-combo-giai-nhiet" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="combo-nhom-ban" class="product-detail-view">
+          <nav aria-label="Breadcrumb" class="mb-7 text-xs md:text-sm text-on-surface-variant flex flex-wrap items-center gap-2">
+            <a href="index.html" class="hover-text-dark transition">Trang chủ</a>
+            <span>/</span>
+            <a href="menu.html" class="hover-text-dark transition">Thực đơn</a>
+            <span>/</span>
+            <span class="font-semibold text-on-surface">Combo Nhóm Bạn</span>
+          </nav>
+
+          <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="col-span-12 lg:col-span-6 space-y-4">
+            <div class="rounded-3xl overflow-hidden bg-pastel-peach aspect-[4/3] shadow-sm">
+              <img src="images/menu/image_10.webp" alt="Combo Nhóm Bạn" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+              <div>
+                <h1 class="section-title font-serif font-bold text-on-surface">Combo Nhóm Bạn</h1>
+                <div class="mt-2.5 flex items-center gap-2 text-sm">
+                  <div class="flex items-center text-amber-400" aria-label="Đánh giá 4.9/5 sao">
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                    <span class="material-symbols-outlined star-filled text-[18px]">star</span>
+                  </div>
+                  <span class="font-semibold text-on-surface">4.9/5</span>
+                  <span class="text-on-surface-variant">(203 đánh giá)</span>
+                </div>
+
+                <p class="mt-4 text-2xl font-bold text-on-surface">169.000đ</p>
+
+                <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">
+                  Gồm 2 Trà Sữa Trân Châu Đường Đen (98.000đ) và 1 Mẹt ăn vặt đầy đặn (89.000đ), tiết kiệm ngay 18.000đ cho cả nhóm.
+                </p>
+              </div>
+
+              <form action="cart.html" method="get" class="space-y-6 pt-2">
+                <input type="hidden" name="item" value="combo-nhom-ban" />
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Chọn Size ly kèm</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="M" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size M (0đ)</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="size" value="L" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">Size L (+7.000đ)</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Mức đường</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="100" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">100%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="70" checked class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">70%</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="sugar" value="50" class="peer sr-only" />
+                    <span class="option-pill px-4 py-2 rounded-full text-xs md:text-sm font-medium">50%</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-bold text-on-surface mb-3">Topping thêm</legend>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="tran-chau-den" class="check-boba rounded-full border-outline-strong" />
+                      Trân châu đen
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+5.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="pudding-trung" class="check-boba rounded-full border-outline-strong" />
+                      Pudding trứng
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+7.000đ</span>
+                  </label>
+                  <label class="flex items-center justify-between p-3.5 rounded-2xl border border-outline cursor-pointer hover-surface-container transition">
+                    <span class="flex items-center gap-3 text-sm text-on-surface">
+                      <input type="checkbox" name="topping" value="kem-cheese" class="check-boba rounded-full border-outline-strong" />
+                      Kem cheese
+                    </span>
+                    <span class="text-sm font-medium text-on-surface-variant">+10.000đ</span>
+                  </label>
+                </div>
+              </fieldset>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div class="flex items-center justify-between sm:w-32 px-4 py-2.5 rounded-full border border-outline">
+                    <label for="qty-combo-nhom-ban" class="text-xs text-on-surface-variant">SL</label>
+                    <input id="qty-combo-nhom-ban" name="qty" type="number" min="1" max="20" value="1" class="w-14 border-0 p-0 text-center text-sm font-semibold focus:ring-0" />
+                  </div>
+
+                  <button type="submit" class="btn-primary flex-1 py-3.5 px-8 rounded-full text-sm font-bold shadow-sm">
+                    Đặt Món Ngay
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="py-14 border-t border-dashed border-outline-strong">
+      <div class="site-container">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="section-title font-serif font-bold text-on-surface">Món Gợi Ý Kèm</h2>
+          <p class="mt-2 text-sm text-on-surface-variant">
+            Kết hợp thêm món ăn vặt giòn ngon hoặc thức uống yêu thích cho bữa xế trọn vẹn.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-5 md:gap-6">
+          <article class="suggest-banh-trang-tron col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-badge-dark text-white text-xs font-semibold">Best-seller</span>
+              <img src="images/detail/image_5.webp" alt="Bánh tráng trộn" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-sans text-base font-bold text-on-surface">Bánh tráng trộn</h3>
+                <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Bánh tráng dẻo Tây Ninh trộn bò khô, trứng cút và sốt tắc đậm đà.</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="text-base font-bold text-on-surface">35.000đ</span>
+                <a href="detail.html#banh-trang-tron" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                  Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="suggest-ga-lac-pho-mai col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="images/detail/image_6.webp" alt="Gà lắc phô mai" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-sans text-base font-bold text-on-surface">Gà lắc phô mai</h3>
+                <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Ức gà chiên giòn rụm phủ đều lớp bột phô mai mặn ngọt thơm lừng.</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="text-base font-bold text-on-surface">45.000đ</span>
+                <a href="detail.html#ga-lac-pho-mai" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                  Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="suggest-tra-sua-dau-tay col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-pastel-rose flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="images/detail/image_7.webp" alt="Trà Sữa Dâu Tây Kem Phô Mai" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between text-center">
+              <div>
+                <h3 class="font-sans text-base font-bold text-on-surface leading-snug">Trà Sữa Dâu Tây Kem Phô Mai</h3>
+                <p class="mt-2 text-xs text-on-surface leading-relaxed opacity-85">Dâu tây Đà Lạt tươi xay mịn hòa quyện lớp kem phô mai béo nhẹ.</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="text-base font-bold text-on-surface">52.000đ</span>
+                <a href="detail.html#tra-sua-dau-tay" class="btn-card-light px-4 py-1.5 rounded-full text-xs font-semibold">
+                  Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="suggest-khoai-tay-lac col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-surface border border-outline flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="images/detail/image_8.webp" alt="Khoai tây lắc" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-sans text-base font-bold text-on-surface">Khoai tây lắc</h3>
+                <p class="mt-1.5 text-xs text-on-surface-variant leading-relaxed">Khoai tây chiên vàng giòn lắc gia vị phô mai và xí muội ăn kèm tương ớt.</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="text-base font-bold text-on-surface">32.000đ</span>
+                <a href="detail.html#khoai-tay-lac" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+                  Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="suggest-fallback col-span-12 md:col-span-6 lg:col-span-3 product-card rounded-card overflow-hidden bg-pastel-amber flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="images/menu/image_7.webp" alt="Trà Đào Cam Sả" loading="lazy" class="w-full h-full img-placeholder" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between text-center">
+              <div>
+                <h3 class="font-sans text-base font-bold text-on-surface leading-snug">Trà Đào Cam Sả</h3>
+                <p class="mt-2 text-xs text-on-surface leading-relaxed opacity-85">Trà đen ủ lạnh thanh mát cùng đào miếng giòn ngọt và hương sả tự nhiên.</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="text-base font-bold text-on-surface">45.000đ</span>
+                <a href="detail.html#tra-dao-cam-sa" class="btn-card-light px-4 py-1.5 rounded-full text-xs font-semibold">
+                  Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container border-t border-outline mt-auto">
+    <div class="site-container py-12">
+      <div class="grid grid-cols-12 gap-8 pb-10 border-b border-outline">
+        <div class="col-span-12 md:col-span-6 lg:col-span-5 space-y-3">
+          <a href="index.html" class="inline-block">
+            <img src="images/logo.svg" alt="Boba &amp; Bites" loading="lazy" class="h-11 w-auto" />
+          </a>
+          <p class="text-sm text-on-surface-variant leading-relaxed max-w-sm">
+            Trà sữa trân châu ủ tươi mỗi ngày và đồ ăn vặt đường phố chuẩn vị dành cho mọi cuộc hẹn.
+          </p>
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-3 space-y-3">
+          <h3 class="font-sans text-base font-bold text-on-surface">Khám Phá</h3>
+          <ul class="space-y-2 text-sm text-on-surface-variant">
+            <li><a href="index.html" class="hover-text-dark transition">Trang chủ</a></li>
+            <li><a href="menu.html" class="hover-text-dark transition">Thực đơn trà sữa &amp; ăn vặt</a></li>
+            <li><a href="index.html#gioi-thieu" class="hover-text-dark transition">Câu chuyện thương hiệu</a></li>
+            <li><a href="index.html#lien-he" class="hover-text-dark transition">Hệ thống cửa hàng</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-12 md:col-span-12 lg:col-span-4 space-y-3">
+          <h3 class="font-sans text-base font-bold text-on-surface">Liên Hệ</h3>
+          <ul class="space-y-2 text-sm text-on-surface-variant">
+            <li>Hotline đặt hàng: <strong class="text-on-surface font-medium">1900 6868</strong></li>
+            <li>Email: <a href="mailto:xinchao@bobabites.vn" class="hover-text-dark transition">xinchao@bobabites.vn</a></li>
+            <li>Giờ phục vụ: 09:00 – 22:30 hằng ngày</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-on-surface-variant">
+        <p>&copy; 2026 Boba &amp; Bites. Bảo lưu mọi quyền.</p>
+        <p>TP. Hồ Chí Minh, Việt Nam</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
